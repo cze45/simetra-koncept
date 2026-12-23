@@ -1,0 +1,627 @@
+<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMETRA - lasersko sečenje i konstrukcije (koncept)</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="logod.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.pg{--or:#f1592a;background:var(--bg);color:var(--ink);font-family:Saira,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+.pg *{box-sizing:border-box}
+.pg a,.pg button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.skip{position:absolute;left:16px;top:-80px;z-index:40;background:var(--panel);padding:12px 16px}
+.pg a.skip:focus{top:16px}
+.a{color-scheme:dark}
+.pg a{color:inherit;text-decoration:none}
+.pg img{display:block;max-width:100%}
+.pg button{font:inherit;color:inherit;cursor:pointer}
+.pg :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.pg h1,.pg h2,.pg h3,.pg p{margin:0}
+.pg h1{font-size:clamp(38px,5.2vw,72px);line-height:1.03;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.pg h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-bottom:24px}
+.pg h3{font-size:21px;line-height:1.25;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:32px}
+.sec-s{padding-block:64px;scroll-margin-top:64px}
+.pr{background:#ffd84d;color:#17181a;font-size:12px;font-weight:700;padding:0 4px;border-radius:2px;white-space:nowrap}
+.arr{display:inline-block;transition:transform .2s}
+a:hover .arr,button:hover .arr{transform:translate(2px,-2px)}
+.nav{position:sticky;top:0;z-index:20;height:80px;margin-bottom:-80px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background-color .45s}
+.nav.solid,.nav.menu{background:var(--bg)}
+.logo img{height:44px;width:auto}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:32px;font-weight:600}
+.nl{display:block;padding:8px 0;background:linear-gradient(var(--or),var(--or)) left bottom 4px/0 2px no-repeat;transition:background-size .45s}
+.nl:hover,.dd:focus-within .nl{background-size:100% 2px}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;left:-16px;min-width:280px;background:var(--panel);padding:8px 0;border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .2s}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible}
+.ddm a{display:block;padding:8px 16px;font-weight:500;font-size:15px}
+.ddm a:hover{color:var(--link)}
+.right{display:flex;align-items:center;gap:12px}
+.navcall{min-width:128px;min-height:44px;visibility:hidden}
+.past .navcall{visibility:visible}
+.lang,.burger{background:none;border:0;min-width:48px;min-height:48px;font-weight:700}
+.burger{display:none}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto}
+.mm{opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s,transform .35s cubic-bezier(.23,1,.32,1),visibility .35s;position:absolute;top:80px;left:0;right:0;background:var(--bg);padding:8px 24px 24px;display:flex;flex-direction:column;box-shadow:0 24px 40px rgba(0,0,0,.3)}
+.mm>a:not(.btn){font-size:22px;font-weight:700;padding:12px 0}
+.hero{position:relative;height:900px;display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:var(--shade)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:80px 32px 0}
+.hero h1{width:min(100%,800px);font-size:clamp(34px,4.9vw,68px)}
+.hero p{font-size:20px;max-width:30em;margin:24px 0 32px}
+.cta{display:flex;gap:12px}
+.cta .sm{display:none}
+.car{display:grid;gap:16px}
+.dots{display:none}
+.card{position:relative;display:block;border-radius:4px;overflow:hidden;background:#111;color:#fff;min-height:280px}
+.pg .card{color:#fff}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.04)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:64px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.cap b{display:block;font-size:20px;line-height:1.25}
+.more{display:block;font-size:15px;margin-top:4px}
+.more-l{display:inline-block;margin-top:16px;font-weight:700;min-height:48px;line-height:48px}
+.fgrid{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.big,.pg a.big{font-size:32px;font-weight:800;white-space:nowrap}
+.fgrid .big{margin-top:24px}
+.form{background:var(--panel);border-radius:4px;padding:32px;min-height:380px;display:flex;flex-direction:column;gap:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:120px;padding:20px;text-align:left;font-weight:700;background:var(--bg);border:2px solid transparent;border-radius:4px}
+.opt:hover{border-color:var(--or)}
+.opt svg{width:32px;height:32px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.form form{display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.form input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--muted);border-radius:4px;padding:10px 12px;min-height:48px;width:100%}
+.back{display:flex;justify-content:space-between;margin-top:auto}
+.back button{background:none;border:0;min-height:48px;padding:0;font-weight:600}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{padding-block:64px 32px;background:linear-gradient(var(--bg),var(--foot) 160px)}
+.fcols{display:grid;grid-template-columns:3fr 3fr 2fr 4fr;gap:32px}
+.fl img{height:56px;width:auto;margin-bottom:16px}
+.col button{background:none;border:0;padding:0;font-weight:800;font-size:18px;min-height:40px;cursor:default}
+.col div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.map{display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;padding:24px;background:var(--panel);border-radius:4px;font-weight:600}
+.bar{display:none}
+@media (max-width:760px){
+.pg{font-size:16px}
+.wrap{padding-inline:20px}
+.sec-s{padding-block:48px}
+.nav{padding:0 12px 0 20px}
+.links,.navcall{display:none}
+.logo img{height:36px}
+.burger{display:block}
+.hero{height:780px;align-items:flex-end}
+.hero .bg{object-position:var(--pos) center;height:58%}
+.hero .in{padding:0 20px 48px}
+.hero p{font-size:17px;margin:16px 0 24px}
+.cta .btn{min-width:0;flex:1;padding:0 8px}
+.cta .lg{display:none}
+.cta .sm{display:inline}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}
+.car>*{flex:0 0 82%;scroll-snap-align:start;min-height:360px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--muted);transition:width .25s}
+.dots i.on{width:24px;background:var(--or)}
+.fgrid,.fcols{grid-template-columns:minmax(0,1fr);gap:24px}
+.form{padding:20px}
+.col button{width:100%;text-align:left;min-height:48px;cursor:pointer}
+.col button::after{content:"+";float:right}
+.col.on button::after{content:"-"}
+.col a{min-height:40px;display:flex;align-items:center}
+.bar{display:flex;gap:8px;position:sticky;bottom:0;z-index:15;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);visibility:hidden}
+.bar.show{visibility:visible}
+.bar .btn{flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.pg *,.pg *::before{animation:none!important;transition:none!important}}
+
+.pg h1{letter-spacing:-.01em;line-height:1.08}
+.nav{padding-inline:max(32px,calc((100% - 1176px)/2))}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.hd h2,.pg .hd .more-l{margin:0}
+.quote{position:relative;padding-block:120px;scroll-margin-top:0}
+.qbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.quote .wrap{position:relative}
+.quote h2{margin-bottom:8px;font-size:clamp(34px,4.6vw,64px)}
+.lead{color:var(--muted);font-size:20px}
+.segs{display:flex;gap:8px;margin-block:32px 24px}
+.segs i{height:6px;flex:1;border-radius:6px;background:rgba(255,255,255,.14)}
+.segs i.on{background:var(--or)}
+.segs i.now{background:linear-gradient(90deg,var(--or) 40%,rgba(255,255,255,.14) 40%)}
+.fgrid{grid-template-columns:8fr 4fr;gap:16px;align-items:stretch}
+.form{background:rgba(27,29,31,.94);border-radius:8px;min-height:440px}
+.form h3{font-size:28px}
+.opts{flex:1;gap:16px;grid-auto-rows:minmax(150px,1fr)}
+.opt{position:relative;justify-content:space-between;padding:24px;border-radius:8px;transition:transform .2s,background-color .2s,color .2s}
+.opt svg{width:48px;height:48px}
+.opt b{display:block;font-size:22px;line-height:1.2}
+.opt small{display:block;font-size:15px;color:var(--muted)}
+.opt em{position:absolute;right:20px;top:16px;font-style:normal;font-size:24px;color:var(--or)}
+.opt:hover{background:var(--or);color:#140a06;transform:translateY(-4px)}
+.opt:hover small,.opt:hover em{color:#140a06}
+.opt:hover svg{stroke:#140a06}
+.ticket{background:#f4f0ea;color:#17181a;border-radius:8px;padding:32px 24px;display:flex;flex-direction:column;gap:16px}
+.ticket dl{margin:0;display:flex;flex-direction:column;gap:16px}
+.ticket dt{font-size:14px;color:#5a5c60}
+.ticket dd{margin:0;min-height:32px;font-weight:700;font-size:20px;border-bottom:2px dashed #b9b4ab}
+.ticket .on dd{border-bottom:2px solid var(--or)}
+.ticket p{margin-top:auto;font-size:15px}
+.pg .ticket a.big{display:block}
+footer{padding-block:120px 48px;background:linear-gradient(var(--bg),var(--foot) 240px)}
+.ftop{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:40px;margin-bottom:80px}
+.fl img{height:72px;margin-bottom:24px}
+.fcall{display:flex;flex-wrap:wrap;align-items:center;gap:32px}
+.pg .fcall a.big{font-size:44px}
+.fcols{grid-template-columns:3fr 3fr 6fr;gap:64px}
+.col div{gap:20px;margin-top:16px}
+.map{min-height:280px;border-radius:8px}
+@media (max-width:760px){
+.nav{padding-inline:20px 12px}
+.cta{gap:12px}
+.quote{padding-block:64px}
+.lead{font-size:17px}
+.fgrid{grid-template-columns:minmax(0,1fr)}
+.ticket{padding:24px 20px}
+.ticket dl{display:grid;grid-template-columns:1fr 1fr}
+.ticket dd{font-size:16px}
+.form{padding:20px;min-height:0}
+.opts{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+.opt{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:96px;padding:16px}
+.opt svg{width:36px;height:36px;flex:none}
+.opt b{font-size:18px}
+.opt span{padding-right:24px}
+.opt em{top:50%;translate:0 -50%;right:16px}
+footer{padding-block:80px 32px}
+.ftop{margin-bottom:48px;gap:32px}
+.fcall{flex-direction:column;align-items:stretch;width:100%;gap:20px}
+.pg .fcall a.big{font-size:36px}
+.fcols{grid-template-columns:minmax(0,1fr);gap:24px}
+.map{min-height:220px}
+}
+
+html{scroll-behavior:smooth}
+.pg{--eo:cubic-bezier(0.23,1,0.32,1)}
+.rv[data-rv]{transition:opacity .9s var(--eo),transform .9s var(--eo)}
+.rv[data-rv=wait]{opacity:0;transform:translateY(24px)}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:60px;min-width:236px;padding:0 28px;border:0;border-radius:10px;font-weight:700;font-size:17px;white-space:nowrap;--lift:0px;--lip:4px;transform:translateY(var(--lift));transition:transform .32s var(--eo),box-shadow .32s var(--eo),color .45s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--eo)}
+.pg a.btn.pri,.pg button.btn.pri{background:var(--or);color:#140a06;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 var(--lip) 0 #94310f,0 14px 28px -10px rgba(241,89,42,.7)}
+.btn.pri::before{background:#ff8558}
+.pg a.btn.sec,.pg button.btn.sec{background:rgba(16,17,18,.6);color:var(--ink);box-shadow:inset 0 0 0 2px var(--or),0 var(--lip) 0 rgba(241,89,42,.45)}
+.btn.sec::before{background:var(--or)}
+.pg a:hover .arr.in{transform:translate(3px,0)}
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{position:relative;display:block;flex:none;width:22px;height:22px;overflow:hidden}
+.ico svg{position:absolute;inset:0;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--eo)}
+.ico svg+svg{transform:translate(-110%,110%)}
+.ico-go svg+svg{transform:translate(-110%,0)}
+@media (hover:hover) and (pointer:fine){
+.btn:hover{--lift:-2px;--lip:6px}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.pg a.btn.sec:hover{color:#140a06}
+.btn:hover .ico svg{transform:translate(110%,-110%)}
+.btn:hover .ico svg+svg{transform:none}
+.btn:hover .ico-go svg:first-child{transform:translate(110%,0)}
+}
+.btn:active{--lift:4px;--lip:0px;transform:translateY(var(--lift)) scale(.97);transition-duration:.18s}
+.rip{position:absolute;border-radius:50%;background:#fff;pointer-events:none}
+.navcall{min-width:0;min-height:48px;padding:0 20px;opacity:0;transition:opacity .4s,transform .32s var(--eo),box-shadow .32s var(--eo),visibility .4s}
+.past .navcall{opacity:1}
+.ddm{transform:translateY(-6px);transition:opacity .35s,transform .35s var(--eo),visibility .35s}
+.dd:hover .ddm,.dd:focus-within .ddm{transform:none}
+.nav.menu .mm{opacity:1;visibility:visible;transform:none}
+.burger span{transition:transform .38s var(--eo),opacity .25s}
+.nav.menu .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.menu .burger span:nth-child(2){opacity:0}
+.nav.menu .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.lang{transition:color .2s}.lang:hover{color:var(--link)}
+.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px;padding-top:16px;background:radial-gradient(60% 90% at 50% 60%,rgba(241,89,42,.13),transparent 70%)}
+.nm strong{display:block;font-size:clamp(46px,6vw,88px);line-height:1.05;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm strong i{font-style:normal;color:var(--or);font-size:.45em;margin-left:6px}
+.nm h3{margin-top:8px;font-size:18px}
+.nm p{color:var(--muted);font-size:15px}
+#put .lead{margin:-12px 0 32px}
+.stage3{position:relative;height:600px;border-radius:12px;overflow:hidden;background:var(--panel)}
+.stage3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s var(--eo),transform 1.2s var(--eo)}
+.stage3 img.on{opacity:1;transform:scale(1.02)}
+.pp{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(10,10,11,.7);color:#fff;font-size:14px}
+.stps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.stp{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:0 8px 12px 0;background:none;border:0;border-radius:4px}
+.stp i{display:block;width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.stp i b{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--eo)}
+.stp.on i b{transform:scaleX(1)}
+.stp.run i b{transition:transform 4.5s linear}
+.stp span{font-size:21px;font-weight:800;color:var(--muted);transition:color .25s}
+.stp small{display:block;font-size:15px;line-height:1.5;color:var(--muted);opacity:.0;transform:translateY(6px);transition:opacity .3s var(--eo),transform .3s var(--eo)}
+.stp small em{font-style:normal}
+.stp.on span{color:var(--ink)}
+.stp.on small{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.stp:hover span{color:var(--ink)}}
+.segs i{overflow:hidden}
+.segs i b{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--eo)}
+.segs i.on{background:rgba(255,255,255,.14)}
+.segs i.now{background:rgba(255,255,255,.14)}
+.segs i.on b{transform:scaleX(1)}
+.segs i.now b{transform:scaleX(.35);transition-delay:.6s}
+.form{min-height:520px}
+.step{flex:1;display:flex;flex-direction:column;gap:16px}
+.opt{overflow:hidden;transition:transform .4s var(--eo),background-color .4s,color .4s,box-shadow .4s}
+.pg .opt:hover{background:var(--bg);color:inherit;transform:none}
+.pg .opt:hover small{color:var(--muted)}.pg .opt:hover em{color:var(--or)}.pg .opt:hover svg{stroke:var(--or)}
+.opt em{transition:transform .45s var(--eo)}
+@media (hover:hover) and (pointer:fine){
+.pg .opt:hover{transform:translateY(-4px);background:#232628;box-shadow:inset 0 0 0 2px var(--or),0 18px 30px -16px rgba(241,89,42,.6)}
+.opt:hover em{transform:translate(4px,-4px)}
+}
+.pg .opt:active{transform:scale(.97);transition-duration:.1s}
+.pg .opt.sel{background:var(--or);color:#140a06}
+.pg .opt.sel small,.pg .opt.sel em{color:#140a06}.pg .opt.sel svg{stroke:#140a06}
+.back button{transition:color .2s,transform .12s}.back button:hover{color:var(--link)}.back button:active{transform:scale(.97)}
+.form input{transition:border-color .2s}.form input:focus{border-color:var(--or)}
+.ticket dd span{display:inline-block;transition:opacity .5s var(--eo),transform .5s var(--eo)}
+.ticket .on dd span{opacity:1;transform:none}
+.ticket div:not(.on) dd span{opacity:0;transform:translateY(8px)}
+.ticket dd{transition:border-color .3s}
+.col .acc{display:grid;gap:0;margin-top:0}
+.col .acc>div{min-height:0}
+@media (max-width:760px){
+.stage3{height:340px}
+.stps{grid-template-columns:minmax(0,1fr);gap:4px}
+.stp{padding:0 0 8px;min-height:48px}
+.stp span{font-size:19px}
+.stp small{opacity:1;transform:none;display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .3s var(--eo)}
+.stp small em{overflow:hidden;min-height:0}
+.stp.on small{grid-template-rows:1fr}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+.btn{min-width:0;gap:10px;padding:0 14px}
+.form{min-height:480px}
+.navcall{display:none}
+.opts{grid-auto-rows:minmax(96px,132px);align-content:start}
+.opts:has(.opt:nth-child(3)){grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,auto)}
+.opts:has(.opt:nth-child(3)) .opt{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px}
+.opts:has(.opt:nth-child(3)) .opt span{padding-right:0}
+.opts:has(.opt:nth-child(3)) .opt em{top:14px;translate:none;right:12px}
+.opts:has(.opt:nth-child(3)) .opt b{font-size:16px}
+.opts:has(.opt:nth-child(3)) .opt small{font-size:14px}
+.col .acc{grid-template-rows:0fr;transition:grid-template-rows .5s var(--eo)}
+.col .acc>div{overflow:hidden;margin-top:0;visibility:hidden;transition:visibility .5s}
+.col.on .acc{grid-template-rows:1fr}
+.col.on .acc>div{visibility:visible}
+.bar{transform:translateY(100%);transition:transform .5s var(--eo),visibility .5s}
+.bar.show{transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pg *,.pg *::before{animation:none!important;transition:none!important}}
+
+.nums{grid-template-columns:repeat(3,auto)}
+.fgrid{position:relative}
+.over{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;border-radius:8px;background:#141517;text-align:center;animation:fadein .5s ease both}
+.ovc{display:flex;flex-direction:column;align-items:center;gap:16px;scroll-margin:80px}
+.ovd{display:flex;flex-direction:column;align-items:center;gap:16px;animation:rise .7s var(--eo) .5s both}
+.ovd p{max-width:26em;color:var(--muted)}
+.ovc h3{font-size:28px}
+.mk{width:112px;height:112px;fill:none;stroke:var(--or);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.mk circle{transform-origin:center;stroke-dasharray:70 207;transition:stroke-dasharray .9s var(--eo)}
+.mk path{stroke-dasharray:60;stroke-dashoffset:61;transition:stroke-dashoffset .6s var(--eo) .6s}
+.mk.mk-wait circle{animation:sp 1.2s linear infinite}
+.mk.mk-ok circle{stroke-dasharray:277 0}
+.mk.mk-ok path{stroke-dashoffset:0}
+@keyframes fadein{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.score{color:var(--or);font-size:24px;margin-right:8px}
+.note{color:var(--muted);font-size:14px;margin-top:16px}
+@media (max-width:760px){
+.nums{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+
+.a{--bg:#101112;--foot:#08090a;--panel:#1b1d1f;--ink:#f4f0ea;--muted:#b4b2ae;--link:#ff7a50;--pos:75%;
+--shade:linear-gradient(90deg,rgba(16,17,18,.92) 0%,rgba(16,17,18,.7) 40%,rgba(16,17,18,0) 70%),linear-gradient(transparent calc(100% - 160px),#101112)}
+@media (max-width:760px){.a{--shade:linear-gradient(rgba(16,17,18,.55),transparent 16%,transparent 36%,#101112 60%)}}
+.a .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:300px}
+.a .bento .card{grid-column:span 2}
+.a .bento .card:nth-child(-n+2){grid-column:span 3}
+.a .grp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.a .grp .card{min-height:340px}
+.a h3.gh{margin:32px 0 16px}
+@media (max-width:760px){.a .bento{display:flex}.a .grp{display:flex}}
+
+@media (min-width:761px){
+.pg.a #proizvodi .grp{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:264px}
+.pg.a #proizvodi .grp .card{min-height:0}
+.pg.a #proizvodi .grp .card:first-child{grid-area:span 2/span 2}
+.pg.a #proizvodi .grp:last-of-type .card:first-child{grid-area:1/3/span 2/span 2}
+.pg.a #proizvodi .grp .card:first-child b{font-size:28px}
+}
+@media (max-width:760px){
+.pg.a #proizvodi .grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;overflow:visible}
+.pg.a #proizvodi .grp .card{min-height:200px}
+.pg.a #proizvodi .grp .card:first-child{grid-column:1/-1;min-height:280px}
+.pg #proizvodi .grp + .dots{display:none}
+.pg.a #proizvodi .grp .more{display:none}
+.pg.a #proizvodi .grp .card:first-child .more{display:block}
+}
+
+.rw{background:var(--foot);color:var(--ink);overflow:hidden}
+.rw-in{max-width:1240px;margin:auto;padding:0 32px}
+.rw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 32px;margin-bottom:32px}
+.pg .rw h2{margin:0}
+.pg .rw-score{display:flex;align-items:center;gap:24px;margin:12px 0 0;color:var(--muted)}.rw-score b{color:var(--or);font-size:120px;font-weight:800;line-height:1;white-space:nowrap}
+.rw-act{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.pg .rw-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:0 16px;border:0;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 2px var(--or);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s,transform .1s}
+.pg .rw-pill:hover{background:var(--or);color:#140a06}.pg .rw-pill:active{transform:scale(.97)}
+.rw-pill:focus-visible{outline:2px solid #f1592a;outline-offset:3px}
+.rw-who{display:flex;align-items:center;gap:12px;font-size:15px}
+.rw-av{width:32px;height:32px;flex:none;border-radius:8px;background:var(--or);color:#140a06;display:grid;place-items:center;font-weight:700}
+.pg .rw-all{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.pg .rw-all:hover{color:var(--ink)}.rw-all:focus-visible{outline:2px solid #f1592a;outline-offset:3px}
+.rw-wall{position:relative;height:640px}
+.rw-dots{position:absolute;inset:0 -64px;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.rw-dots::before,.rw-dots::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f1592a 1px,transparent 1.5px) 0 0/12px 12px;animation:rwd 5s ease-in-out infinite alternate}
+.rw-dots::after{background:radial-gradient(circle,rgba(241,89,42,.7) 1px,transparent 1.5px) 6px 6px/18px 18px;animation-delay:-2.5s}
+@keyframes rwd{from{opacity:.15}to{opacity:.75}}
+.rw-tick{position:relative;display:flex;gap:16px;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.rw-col{flex:1;min-width:0;overflow:hidden}
+.rw-col.all{display:none}
+.rw-track{animation:rwm 28s linear infinite}
+.rw-col.down .rw-track{animation-direction:reverse;animation-duration:24s}
+.rw-col.two .rw-track{animation-duration:34s}
+@keyframes rwm{to{transform:translateY(-50%)}}
+.rw-col:hover .rw-track,.rw.stop .rw-track{animation-play-state:paused}
+.rw-g{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
+.rw-card{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(244,240,234,.08)}
+.rw-card figure{position:relative;margin:-20px -20px 0;aspect-ratio:4/3;flex:none}.pg .rw-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px 8px 0 0}
+.rw-card figcaption{position:absolute;left:12px;bottom:12px;background:rgba(8,9,10,.82);border-radius:4px;padding:4px 8px;font-size:13px;font-weight:600}
+.pg .rw-card .st{margin:0;font-size:16px;color:#f1592a;letter-spacing:2px}
+.pg .rw-card h3{margin:0;font-size:19px;line-height:1.25}
+.pg .rw-card p{margin:0;font-size:15px;line-height:1.5}
+@media (max-width:1023px){
+.rw-in{padding:0 24px;max-width:640px}
+.pg .rw{padding-top:96px}
+.rw-wall{height:584px}
+.pg .rw-score{flex-direction:column;align-items:flex-start;gap:8px}
+.rw-dots{inset:0 -24px}
+.rw-col.up,.rw-col.down{display:none}
+.rw-col.all{display:block}
+.rw-col.all .rw-track{animation-duration:48s}
+}
+@media (prefers-reduced-motion:reduce){
+.pg .rw .rw-wall{height:auto}
+.pg .rw .rw-tick{-webkit-mask-image:none;mask-image:none}
+.pg .rw .rw-g[aria-hidden],.pg .rw [aria-label^="Pau"]{display:none}
+}
+
+.pg .map{position:relative;overflow:hidden;display:block;padding:0;background:#222527;isolation:isolate}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map .pin{position:absolute;left:50%;top:50%;width:64px;height:80px;transform:translate(-50%,-96%)}
+.pin svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.pin path{fill:#08090a;stroke:rgba(244,240,234,.5);stroke-width:1.5}.pin circle{fill:#f4f0ea}
+.pin i{position:absolute;left:19px;top:16px;width:26px;height:30px;overflow:hidden}
+.pg .pin img{display:block;height:30px;width:auto;max-width:none}
+.map-go{position:absolute;left:12px;bottom:12px;background:rgba(8,9,10,.88);border-radius:4px;padding:8px 12px;font-size:14px}
+.fbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(244,240,234,.14);font-size:15px}
+.fbot a{display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.fbot a:focus-visible{outline:2px solid #f1592a;outline-offset:3px}
+.fbot a:hover{color:var(--or)}
+.pg .fbot p{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
+.pg .fbot p b{color:var(--ink);font-size:22px;letter-spacing:-.04em}.fbot p b i{font-style:normal;color:#8E2A3A}
+.pg .fbot img{width:56px;height:auto}
+
+@media (max-width:760px){.pg.a,.a{--shade:linear-gradient(rgba(16,17,18,.92),rgba(16,17,18,.55) 9%,transparent 20%,transparent 36%,#101112 60%)}}
+.hero .bg{object-position:left center}
+.vpp{position:absolute;z-index:2;right:16px;bottom:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(10,10,11,.7);color:#f4f0ea;font-size:14px;cursor:pointer}
+.vpp:focus-visible{outline:2px solid #f1592a;outline-offset:2px}
+@media (max-width:760px){.hero .bg{object-position:54% center}.vpp{bottom:auto;top:calc(58% - 60px);right:12px}}
+.hero{height:min(100svh,1080px);min-height:640px}
+.hero .bg{transform:translateX(14%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+@media (max-width:760px){.hero{height:min(100svh,932px)}.hero .bg{transform:none;-webkit-mask-image:none;mask-image:none}}
+.hero{height:100svh}
+</style>
+</head><body><div id="app"></div><p style="margin:0;padding:12px 16px;background:#101112;color:#a9a6a1;font:13px/1.5 Saira,sans-serif;text-align:center">Koncept sajta za ponudu, nije zvanična stranica firme SIMETRA DOO. Tekst recenzija je prepričan.</p><template id="t">
+<div class="pg a" ref="{{ rootRef }}">
+<a class="skip" href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Preskoči na sadržaj</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Skip to content</sc-if></a>
+<header class="nav {{ navCls }}">
+<a class="logo" href="#top"><img src="logo.png" alt="Simetra metal constructions"></a>
+<nav class="links">
+<div class="dd"><a class="nl" href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Usluge</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Services</sc-if></a><div class="ddm"><a href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Lasersko sečenje i graviranje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Laser cutting and engraving</sc-if></a><a href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Savijanje lima</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Sheet metal bending</sc-if></a><a href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Zavarivanje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Welding</sc-if></a><a href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Perforirani i ukrasni paneli</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Perforated and decorative panels</sc-if></a><a href="#usluge"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Projektovanje i 3D model</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Design and 3D model</sc-if></a></div></div>
+<div class="dd"><a class="nl" href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Radovi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Work</sc-if></a><div class="ddm"><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Hale i čelične konstrukcije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Halls and steel structures</sc-if></a><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportni ramovi i regali</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Transport frames and racks</sc-if></a><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna i magacinska kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Transport and warehouse trolleys</sc-if></a><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Montažne stepenice</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Steel staircases</sc-if></a><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kapije i ograde</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Gates and fences</sc-if></a><a href="#proizvodi"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Gelenderi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Railings</sc-if></a></div></div>
+<a class="nl" href="#kontakt"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kontakt</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Contact</sc-if></a>
+</nav>
+<div class="right">
+<a class="btn pri navcall" href="tel:+38169705070"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Pozovite</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Call us</sc-if></span><span class="ico ico-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></span></a>
+<button class="lang" onClick="{{ swap }}" aria-label="Srpski / English"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">EN</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">SR</sc-if></button>
+<button class="burger" onClick="{{ toggle }}" aria-label="Meni" aria-expanded="{{ open }}"><span></span><span></span><span></span></button>
+</div>
+<div class="mm">
+<a href="#usluge" onClick="{{ close }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Usluge</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Services</sc-if></a>
+<a href="#proizvodi" onClick="{{ close }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Radovi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Work</sc-if></a>
+<a href="#upit" onClick="{{ close }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kontakt</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Contact</sc-if></a>
+<a class="btn pri" href="tel:+38169705070"><span class="tx">069 70 50 70</span><span class="ico ico-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></span></a>
+</div>
+</header><section class="hero" id="top">
+<video class="bg" ref="{{ vidRef }}" src="hero.mp4" poster="poster.jpg" muted loop playsinline preload="auto" aria-label="CNC laser seče lim"></video>
+<button type="button" class="vpp" onClick="{{ vToggle }}" aria-label="{{ vLabel }}">{{ vIcon }}</button>
+<div class="in">
+<h1><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Lasersko sečenje i konstrukcije u Kragujevcu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Laser cutting and steelwork in Kragujevac</sc-if></h1>
+<p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Radimo po vašem crtežu i merama, za firme, gazdinstva i kuće.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">We build to your drawing and measurements, for companies, farms and homes.</sc-if></p>
+<div class="cta">
+<a class="btn pri" href="tel:+38169705070"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}"><span class="lg">Pozovite odmah</span><span class="sm">Pozovite</span></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><span class="lg">Call now</span><span class="sm">Call</span></sc-if></span><span class="ico ico-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></span></a>
+<a class="btn sec" href="#upit"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}"><span class="lg">Zatražite ponudu</span><span class="sm">Ponuda</span></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><span class="lg">Request a quote</span><span class="sm">Quote</span></sc-if></span><span class="ico ico-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div></div></section>
+<section class="sec-s wrap rv" id="usluge"><h2><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}"><span>Usluge</span></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><span>Services</span></sc-if></h2><div class="car bento" onScroll="{{ onS }}"><a class="card" href="#upit"><img src="laser.jpg" alt="Lasersko sečenje i graviranje" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Lasersko sečenje i graviranje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Laser cutting and engraving</sc-if> <span class="arr in" aria-hidden="true">→</span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Čelik, inox i aluminijum do 40 mm, sa čistim ivicama.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Steel, stainless and aluminium up to 40 mm, with clean edges.</sc-if></span></span></a><a class="card" href="#upit"><img src="savijanje.jpg" alt="Savijanje lima" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Savijanje lima</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Sheet metal bending</sc-if> <span class="arr in" aria-hidden="true">→</span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Delovi dužine do 6 m, presa do 4000 kN.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Parts up to 6 m long, press up to 4000 kN.</sc-if></span></span></a><a class="card" href="#upit"><img src="zavarivanje.jpg" alt="Zavarivanje" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Zavarivanje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Welding</sc-if> <span class="arr in" aria-hidden="true">→</span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Konstrukcije i cevi, jedan komad ili serija.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Structures and pipes, one piece or a series.</sc-if></span></span></a><a class="card" href="#upit"><img src="panel.jpg" alt="Perforirani i ukrasni paneli" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Perforirani i ukrasni paneli</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Perforated and decorative panels</sc-if> <span class="arr in" aria-hidden="true">→</span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Od čeličnog, pocinkovanog i inox lima.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">In steel, galvanised and stainless sheet.</sc-if></span></span></a><a class="card" href="#upit"><img src="krug.jpg" alt="Projektovanje i 3D model" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Projektovanje i 3D model</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Design and 3D model</sc-if> <span class="arr in" aria-hidden="true">→</span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nemate crtež? Napravimo ga pre sečenja. <span class="pr">[PRIMER]</span></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">No drawing? We make one before cutting. <span class="pr">[PRIMER]</span></sc-if></span></span></a></div>
+<div class="dots" aria-hidden="true"><sc-for list="{{ dotsS }}" as="d" hint-placeholder-count="5"><i class="{{ d.c }}"></i></sc-for></div></section>
+<section class="sec-s wrap rv" id="proizvodi"><div class="hd"><h2><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}"><span>Naši radovi</span></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><span>Our work</span></sc-if></h2><a class="more-l" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Još na Instagramu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">More on Instagram</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></a></div>
+<h3 class="gh"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Industrija i poljoprivreda</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Industry and farming</sc-if></h3><div class="car grp" onScroll="{{ onI }}"><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="resetka.jpg" alt="Hale i čelične konstrukcije" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Hale i čelične konstrukcije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Halls and steel structures</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Balon hale, skladišta, štale, plastenici, nadstrešnice.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Fabric halls, storage, barns, greenhouses, carports.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="regali.jpg" alt="Transportni ramovi i regali" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportni ramovi i regali</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Transport frames and racks</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Ramovi za prevoz robe i police za magacin.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Frames for transport and shelving for storage.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="kolica.jpg" alt="Transportna i magacinska kolica" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna i magacinska kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Transport and warehouse trolleys</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Za prenos robe po pogonu i magacinu.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">For moving goods around the plant and warehouse.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="stolovi.jpg" alt="Radni stolovi za proizvodnju" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Radni stolovi za proizvodnju</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Production work tables</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Dimenzije i oblik prema vašem poslu.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Size and shape to suit your work.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="delovi.jpg" alt="Delovi konstrukcija" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Delovi konstrukcija</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Structural parts</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Pojedinačni delovi po vašem crtežu.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Individual parts made to your drawing.</sc-if></span></span></a></div>
+<div class="dots" aria-hidden="true"><sc-for list="{{ dotsI }}" as="d" hint-placeholder-count="5"><i class="{{ d.c }}"></i></sc-for></div>
+<h3 class="gh"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Arhitektura i dom</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Architecture and home</sc-if></h3><div class="car grp" onScroll="{{ onH }}"><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="stepenice.jpg" alt="Montažne stepenice" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Montažne stepenice</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Steel staircases</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Unutrašnje i spoljašnje.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Indoor and outdoor.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="kapija.jpg" alt="Kapije i ograde" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kapije i ograde</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Gates and fences</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Cena zavisi od modela i dužine.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Price depends on model and length.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="gelender.jpg" alt="Gelenderi" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Gelenderi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Railings</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Za terase i unutrašnje stepenice.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">For terraces and indoor stairs.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="balkon.jpg" alt="Dekorativni radovi" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Dekorativni radovi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Decorative work</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Metal kao ukras u stanu, lokalu ili dvorištu.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Metalwork as decoration at home, in a shop or yard.</sc-if></span></span></a><a class="card" href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener"><img src="reklame.jpg" alt="Reklame i kućni brojevi" loading="lazy"><span class="cap"><b><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Reklame i kućni brojevi</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Signs and house numbers</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></b><span class="more"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Logo, natpis ili adresa isečeni od metala.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Your logo, sign or address cut from metal.</sc-if></span></span></a></div>
+<div class="dots" aria-hidden="true"><sc-for list="{{ dotsH }}" as="d" hint-placeholder-count="5"><i class="{{ d.c }}"></i></sc-for></div></section>
+<section class="rw sec-s {{ rwCls }}" id="recenzije"><div class="rw-in rv">
+<div class="rw-head" style="height: 74px"><div><h2><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Iskustva kupaca</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Customer reviews</sc-if></h2>
+<p class="rw-score"><b><br></b> <sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}"></sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><span>73 ratings on Google Maps</span></sc-if></p></div>
+<div class="rw-act" style="text-align: left; height: 81px"><a class="rw-all" href="https://www.google.com/maps/search/?api=1&amp;query=Metal+constructions+SIMETRA+Kragujevac" target="_blank" rel="noopener" style="text-align: left; height: 52px"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve recenzije na Googlu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">All reviews on Google</sc-if> <span class="arr" aria-hidden="true">↗</span><span class="sro" style="text-align: left"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></a><button class="rw-pill" type="button" onClick="{{ rwToggle }}" aria-label="{{ rwLabel }}" style="text-align: left">{{ rwIcon }}</button></div></div>
+<div class="rw-wall"><div class="rw-tick"><div class="rw-col up"><div class="rw-track"><div class="rw-g"><article class="rw-card "><figure><img src="r2.jpg" alt="Transportna kolica" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">A transport trolley</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Veliko zadovoljstvo saradnjom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Very satisfied with the cooperation.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">J</span><b>Jovana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Okapnice za terasu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Drip edges for a terrace</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Urađene precizno, do detalja, uz ljubazan i profesionalan pristup.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Made precisely, down to the detail, with a friendly and professional approach.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">I</span><b>Irena</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Više od očekivanog</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">More than expected</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačni, pouzdani i korektni, a posao je ispao bolji od očekivanja.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable and fair, and the job beat expectations.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">K</span><b>Katarina</b></div></article></div><div class="rw-g" aria-hidden="true"><article class="rw-card "><figure><img src="r2.jpg" alt="Transportna kolica" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">A transport trolley</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Veliko zadovoljstvo saradnjom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Very satisfied with the cooperation.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">J</span><b>Jovana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Okapnice za terasu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Drip edges for a terrace</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Urađene precizno, do detalja, uz ljubazan i profesionalan pristup.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Made precisely, down to the detail, with a friendly and professional approach.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">I</span><b>Irena</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Više od očekivanog</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">More than expected</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačni, pouzdani i korektni, a posao je ispao bolji od očekivanja.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable and fair, and the job beat expectations.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">K</span><b>Katarina</b></div></article></div></div></div><div class="rw-col down"><div class="rw-track"><div class="rw-g"><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Od želje do rešenja</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">From wish to result</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Profesionalni i kreativni. Rezultat bude bolji nego što ste zamislili.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Professional and creative. The result is better than you imagined.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">S</span><b>Stanija</b></div></article><article class="rw-card "><figure><img src="r3.jpg" alt="Najbolje" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Najbolje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The best</sc-if></h3><div class="rw-who"><span class="rw-av" aria-hidden="true">B</span><b>Bojan</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Rešetke za aspiratore</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Cooker hood grilles</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve urađeno na najvišem nivou, komunikacija ocenjena desetkom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Everything done to the highest level, communication rated ten out of ten.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Miljana</b></div></article></div><div class="rw-g" aria-hidden="true"><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Od želje do rešenja</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">From wish to result</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Profesionalni i kreativni. Rezultat bude bolji nego što ste zamislili.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Professional and creative. The result is better than you imagined.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">S</span><b>Stanija</b></div></article><article class="rw-card "><figure><img src="r3.jpg" alt="Najbolje" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Najbolje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The best</sc-if></h3><div class="rw-who"><span class="rw-av" aria-hidden="true">B</span><b>Bojan</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Rešetke za aspiratore</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Cooker hood grilles</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve urađeno na najvišem nivou, komunikacija ocenjena desetkom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Everything done to the highest level, communication rated ten out of ten.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Miljana</b></div></article></div></div></div><div class="rw-col up two"><div class="rw-track"><div class="rw-g"><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal i usluga, u dogovorenom roku.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material and service, within the agreed time.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Anja</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Uvek prezadovoljni</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Always delighted</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nećemo vas menjati.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">We will not switch.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Maja</b></div></article><article class="rw-card "><figure><img src="r1.jpg" alt="Isporuka u roku" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Isporuka u roku</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Delivered on time</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Vreme isporuke ispoštovano, a pohvale idu celoj firmi.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The delivery date was kept and the whole company gets the praise.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Ana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve preporuke</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Fully recommended</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačno, pouzdano, brzo, kvalitetno i profesionalno.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable, fast, high quality and professional.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Aleksandar</b></div></article></div><div class="rw-g" aria-hidden="true"><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal i usluga, u dogovorenom roku.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material and service, within the agreed time.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Anja</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Uvek prezadovoljni</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Always delighted</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nećemo vas menjati.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">We will not switch.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Maja</b></div></article><article class="rw-card "><figure><img src="r1.jpg" alt="Isporuka u roku" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Isporuka u roku</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Delivered on time</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Vreme isporuke ispoštovano, a pohvale idu celoj firmi.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The delivery date was kept and the whole company gets the praise.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Ana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve preporuke</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Fully recommended</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačno, pouzdano, brzo, kvalitetno i profesionalno.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable, fast, high quality and professional.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Aleksandar</b></div></article></div></div></div><div class="rw-col all"><div class="rw-track"><div class="rw-g"><article class="rw-card "><figure><img src="r2.jpg" alt="Transportna kolica" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">A transport trolley</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Veliko zadovoljstvo saradnjom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Very satisfied with the cooperation.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">J</span><b>Jovana</b></div></article><article class="rw-card "><figure><img src="r3.jpg" alt="Najbolje" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Najbolje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The best</sc-if></h3><div class="rw-who"><span class="rw-av" aria-hidden="true">B</span><b>Bojan</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal i usluga, u dogovorenom roku.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material and service, within the agreed time.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Anja</b></div></article><article class="rw-card "><figure><img src="r1.jpg" alt="Isporuka u roku" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Isporuka u roku</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Delivered on time</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Vreme isporuke ispoštovano, a pohvale idu celoj firmi.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The delivery date was kept and the whole company gets the praise.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Ana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Okapnice za terasu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Drip edges for a terrace</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Urađene precizno, do detalja, uz ljubazan i profesionalan pristup.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Made precisely, down to the detail, with a friendly and professional approach.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">I</span><b>Irena</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Uvek prezadovoljni</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Always delighted</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nećemo vas menjati.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">We will not switch.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Maja</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Više od očekivanog</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">More than expected</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačni, pouzdani i korektni, a posao je ispao bolji od očekivanja.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable and fair, and the job beat expectations.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">K</span><b>Katarina</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Od želje do rešenja</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">From wish to result</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Profesionalni i kreativni. Rezultat bude bolji nego što ste zamislili.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Professional and creative. The result is better than you imagined.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">S</span><b>Stanija</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve preporuke</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Fully recommended</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačno, pouzdano, brzo, kvalitetno i profesionalno.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable, fast, high quality and professional.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Aleksandar</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Rešetke za aspiratore</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Cooker hood grilles</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve urađeno na najvišem nivou, komunikacija ocenjena desetkom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Everything done to the highest level, communication rated ten out of ten.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Miljana</b></div></article></div><div class="rw-g" aria-hidden="true"><article class="rw-card "><figure><img src="r2.jpg" alt="Transportna kolica" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Transportna kolica</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">A transport trolley</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Veliko zadovoljstvo saradnjom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Very satisfied with the cooperation.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">J</span><b>Jovana</b></div></article><article class="rw-card "><figure><img src="r3.jpg" alt="Najbolje" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Najbolje</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The best</sc-if></h3><div class="rw-who"><span class="rw-av" aria-hidden="true">B</span><b>Bojan</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kvalitetan materijal i usluga, u dogovorenom roku.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quality material and service, within the agreed time.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Anja</b></div></article><article class="rw-card "><figure><img src="r1.jpg" alt="Isporuka u roku" loading="lazy"><figcaption><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Fotografija iz recenzije</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Photo from the review</sc-if></figcaption></figure><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Isporuka u roku</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Delivered on time</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Vreme isporuke ispoštovano, a pohvale idu celoj firmi.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">The delivery date was kept and the whole company gets the praise.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Ana</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Okapnice za terasu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Drip edges for a terrace</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Urađene precizno, do detalja, uz ljubazan i profesionalan pristup.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Made precisely, down to the detail, with a friendly and professional approach.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">I</span><b>Irena</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Uvek prezadovoljni</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Always delighted</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nećemo vas menjati.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">We will not switch.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Maja</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Više od očekivanog</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">More than expected</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačni, pouzdani i korektni, a posao je ispao bolji od očekivanja.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable and fair, and the job beat expectations.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">K</span><b>Katarina</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Od želje do rešenja</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">From wish to result</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Profesionalni i kreativni. Rezultat bude bolji nego što ste zamislili.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Professional and creative. The result is better than you imagined.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">S</span><b>Stanija</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve preporuke</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Fully recommended</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Tačno, pouzdano, brzo, kvalitetno i profesionalno.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Punctual, reliable, fast, high quality and professional.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">A</span><b>Aleksandar</b></div></article><article class="rw-card "><span class="st" role="img" aria-label="5/5">★★★★★</span><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Rešetke za aspiratore</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Cooker hood grilles</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Sve urađeno na najvišem nivou, komunikacija ocenjena desetkom.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Everything done to the highest level, communication rated ten out of ten.</sc-if></p><div class="rw-who"><span class="rw-av" aria-hidden="true">M</span><b>Miljana</b></div></article></div></div></div></div></div>
+</div></section><section class="quote rv" id="upit"><img class="qbg" src="kontakt.jpg" alt="" loading="lazy"><div class="wrap">
+<h2><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Zatražite ponudu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Request a quote</sc-if></h2>
+<p class="caps"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Cena i rok zavise od materijala, debljine i broja komada. Javljamo ih kad pregledamo crtež ili mere.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Price and lead time depend on material, thickness and quantity. We send both after checking your drawing or measurements.</sc-if></p>
+<div class="segs" aria-hidden="true"><sc-for list="{{ segs }}" as="d" hint-placeholder-count="4"><i class="{{ d.c }}"><b></b></i></sc-for></div>
+<div class="fgrid"><div class="form"><div class="step" ref="{{ stepRef }}">
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<h3>{{ q }}</h3>
+<div class="opts"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="2"><button class="opt {{ o.c }}" onClick="{{ o.pick }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ o.d }}"></path></svg><span><b>{{ o.label }}</b><small>{{ o.hint }}</small></span><em aria-hidden="true">→</em></button></sc-for></div>
+</sc-if>
+<sc-if value="{{ summary }}" hint-placeholder-val="{{ false }}">
+<h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Gde da vam se javimo?</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Where can we reach you?</sc-if></h3>
+<form>
+<label><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Ime ili firma</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Name or company</sc-if><input name="ime" required="" autocomplete="name"></label>
+<label><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Telefon</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Phone</sc-if><input name="tel" type="tel" required="" autocomplete="tel"></label>
+<label><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Crtež ili slika (DXF, DWG, PDF, JPG)</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Drawing or photo (DXF, DWG, PDF, JPG)</sc-if><input type="file" accept=".dxf,.dwg,.pdf,.jpg,.jpeg,.png"></label>
+<button class="btn pri" type="button" onClick="{{ send }}"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Pošaljite upit</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Send enquiry</sc-if></span><span class="ico ico-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"></path></svg><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span></button>
+</form></sc-if>
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><div class="back"><button onClick="{{ prev }}">← <sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nazad</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Back</sc-if></button><button onClick="{{ reset }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nazad na početak</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Start over</sc-if></button></div></sc-if>
+</div></div>
+<aside class="ticket" aria-live="polite"><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Vaš upit</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Your enquiry</sc-if></h3>
+<dl><sc-for list="{{ ticket }}" as="r" hint-placeholder-count="4"><div class="{{ r.c }}"><dt>{{ r.k }}</dt><dd><span>{{ r.v }}</span></dd></div></sc-for></dl>
+<p style="line-height: 1; height: 86px"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Radije telefonom?</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Rather call?</sc-if><a class="big" href="tel:+38169705070">069 70 50 70</a></p></aside>
+<sc-if value="{{ over }}" hint-placeholder-val="{{ false }}"><div class="over"><div class="ovc" role="status" ref="{{ ovRef }}">
+<svg class="mk {{ mk }}" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44"></circle><path d="M29 50l13 13 26-29"></path></svg>
+<sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Šaljemo upit…</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Sending your enquiry…</sc-if></h3></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div class="ovd"><h3><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Upit je poslat</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Enquiry sent</sc-if></h3><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Ovo je koncept, upit se ne šalje. Na pravom sajtu stiže na mejl firme.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">This is a concept, nothing is sent. On the live site it goes to the company email.</sc-if></p><button class="btn sec" type="button" onClick="{{ reset }}"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nazad na početak</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Start over</sc-if></span><span class="ico ico-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button></div></sc-if>
+</div></div></sc-if>
+</div></div></section><footer id="kontakt"><div class="wrap">
+<div class="ftop"><div class="fl"><img src="logo.png" alt="Simetra metal constructions">
+<p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Obrada metala i konstrukcije od 2014.</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Metalwork and steel structures since 2014.</sc-if><br>ISO 9001:2015 <span class="pr">[PRIMER - proveriti obnovu]</span></p></div>
+<div class="fcall"><a class="big" href="tel:+38169705070">069 70 50 70</a><a class="btn sec" href="#upit"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Zatražite ponudu</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Request a quote</sc-if></span><span class="ico ico-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div></div>
+<div class="fcols">
+<div class="col {{ f1c }}"><button onClick="{{ f1 }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Kontakt</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Contact</sc-if></button><div class="acc"><div><a href="mailto:simetradoo@gmail.com">simetradoo@gmail.com</a><a href="tel:+38169705070">069 70 50 70 (office)</a><a href="tel:+38162238399">062 238 399 (Goran Čolić)</a><p>Adama Živkovića 1<br>Opornica, Kragujevac</p><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Pon-sub 08-16</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Mon-Sat 08-16</sc-if> <span class="pr">[PRIMER]</span></p></div></div></div>
+<div class="col {{ f2c }}"><button onClick="{{ f2 }}"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Firma</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Company</sc-if></button><div class="acc"><div><p>SIMETRA DOO Kragujevac</p><p>PIB 108502990<br>MB 21012068</p><a href="https://www.instagram.com/simetra.doo/" target="_blank" rel="noopener">Instagram <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></a><a href="https://www.youtube.com/channel/UCBw-V32j3krtNrGWtwqu9XA" target="_blank" rel="noopener">YouTube <span class="arr" aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></a></div></div></div>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Metal+constructions+SIMETRA+Kragujevac" target="_blank" rel="noopener"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 350 C160 300 300 420 520 360 S760 300 840 330 L840 440 L-40 440Z" fill="#1b1d1f"></path><path d="M-46 23 L99 14 L251 -0 L400 -7 L545 -13 L686 -13 L846 -24M-38 80 L108 62 L262 48 L406 44 L540 33 L690 38 L834 26M-42 125 L99 115 L248 125 L399 118 L548 119 L690 124 L844 113M-40 183 L111 170 L262 165 L399 174 L540 167 L685 169 L845 165M-43 232 L108 232 L253 240 L408 236 L550 232 L697 245 L849 251M-42 283 L98 272 L247 259 L392 264 L540 248 L691 252 L832 238M-33 338 L113 326 L252 324 L407 333 L540 316 L689 315 L840 319M-49 383 L104 378 L261 373 L400 364 L550 347 L701 353 L847 346M-42 429 L109 423 L246 421 L394 418 L539 406 L687 403 L838 397M-38 482 L102 488 L251 487 L406 506 L546 499 L686 495 L837 501M14 -49 L42 57 L41 153 L52 249 L83 351 L91 436M80 -35 L88 61 L86 147 L96 257 L98 350 L99 444M152 -43 L141 48 L144 148 L149 256 L143 352 L150 448M213 -45 L214 51 L223 159 L229 248 L227 349 L218 443M289 -35 L299 50 L321 149 L336 256 L345 342 L370 444M343 -46 L354 62 L336 158 L348 251 L333 345 L325 431M419 -40 L441 55 L457 158 L463 244 L481 339 L504 436M475 -33 L482 55 L489 159 L489 256 L494 345 L497 431M542 -49 L557 50 L554 156 L559 245 L562 345 L570 433M609 -44 L625 56 L628 157 L641 247 L642 344 L647 443M681 -40 L692 60 L694 160 L687 249 L703 350 L692 433M738 -45 L742 59 L758 159 L750 252 L763 338 L770 448M820 -42 L809 65 L813 146 L804 248 L800 339 L797 444" stroke="#3a3d40" stroke-width="5"></path><path d="M-57 292 L134 245 L306 238 L488 190 L681 188 L857 136M241 -58 L316 71 L345 197 L431 333 L460 426M-28 62 L112 94 L241 155 L398 183 L559 244 L702 273 L850 318" stroke="#5a5e62" stroke-width="11"></path></svg><span class="pin" aria-hidden="true"><svg viewBox="0 0 64 80"><path d="M32 78C32 78 4 48 4 31a28 28 0 0 1 56 0c0 17-28 47-28 47Z"></path><circle cx="32" cy="31" r="21"></circle></svg><i><img src="logo.png" alt=""></i></span><span class="map-go"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Otvorite u Google mapama</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Open in Google Maps</sc-if> <span aria-hidden="true">↗</span><span class="sro"><sc-if value="{{ sr }}"> (novi tab)</sc-if><sc-if value="{{ en }}"> (new tab)</sc-if></span></span></a>
+</div><div class="fbot"><a href="#"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Politika privatnosti</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Privacy policy</sc-if></a><p><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Izrada sajta:</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Website by</sc-if> <b translate="no">zec<i>.</i></b></p><a href="#top"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Nazad na vrh</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Back to top</sc-if> <span aria-hidden="true">↑</span></a></div></div></footer>
+<div class="bar {{ barCls }}"><a class="btn pri" href="tel:+38169705070"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Pozovite</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Call</sc-if></span><span class="ico ico-tel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></span></a><a class="btn sec" href="#upit"><span class="tx"><sc-if value="{{ sr }}" hint-placeholder-val="{{ true }}">Ponuda</sc-if><sc-if value="{{ en }}" hint-placeholder-val="{{ false }}">Quote</sc-if></span><span class="ico ico-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+</div>
+</template><script>class DCLogic{setState(o){Object.assign(this.state,o);this.__r()}}
+function mount(C){const app=document.getElementById('app'),tpl=document.getElementById('t').content,c=new C();c.props={};
+const get=(s,p)=>p==='true'?true:p==='false'?false:p.split('.').reduce((a,k)=>a==null?a:a[k],s);
+function walk(n,s,out,k){if(n.nodeType===3){out.push({k,text:n.textContent.replace(/\{\{\s*([\w.]+)\s*\}\}/g,(_,p)=>get(s,p)??'')});return}
+if(n.nodeType!==1)return;const tag=n.localName,h=a=>(n.getAttribute(a)||'').replace(/[{} ]/g,'');
+if(tag==='sc-if'){if(get(s,h('value')))n.childNodes.forEach((c,i)=>walk(c,s,out,k+'.'+i));return}
+if(tag==='sc-for'){(get(s,h('list'))||[]).forEach((v,j)=>n.childNodes.forEach((c,i)=>walk(c,{...s,[n.getAttribute('as')]:v},out,k+'.'+j+'.'+i)));return}
+const node={k,ns:n.namespaceURI,tag,attrs:{},on:{},kids:[]};
+for(const a of n.attributes){const m=a.value.match(/^\{\{\s*([\w.]+)\s*\}\}$/);
+if(a.name.startsWith('on')){node.on[a.name.slice(2)]=m&&get(s,m[1]);continue}
+if(a.name==='ref'){node.ref=get(s,m[1]);continue}
+node.attrs[a.name]=a.value.replace(/\{\{\s*([\w.]+)\s*\}\}/g,(_,p)=>get(s,p)??'')}
+n.childNodes.forEach((c,i)=>walk(c,s,node.kids,k+'.'+i));out.push(node)}
+const refs=[];
+function patch(parent,list){const old=new Map([...parent.childNodes].filter(e=>e._k!==undefined).map(e=>[e._k,e]));let prev=null;
+for(const v of list){let e=old.get(v.k);old.delete(v.k);
+if(!e){e='text' in v?document.createTextNode(''):document.createElementNS(v.ns,v.tag);e._k=v.k;e._a={};e._h={};if(v.ref)refs.push([v.ref,e]);
+const at=prev?prev.nextSibling:parent.firstChild;parent.insertBefore(e,at)}
+if('text' in v){if(e.nodeValue!==v.text)e.nodeValue=v.text}
+else{for(const n in v.attrs)if(e._a[n]!==v.attrs[n]){e.setAttribute(n,v.attrs[n]);e._a[n]=v.attrs[n]}
+for(const n in v.on){if(!(n in e._h))e.addEventListener(n,ev=>e._h[n]&&e._h[n](ev));e._h[n]=v.on[n]}
+patch(e,v.kids)}prev=e}
+old.forEach(e=>e.remove())}
+c.__r=()=>{const s=c.renderVals(),out=[];tpl.childNodes.forEach((k,i)=>walk(k,s,out,'r'+i));patch(app,out);refs.splice(0).forEach(([f,e])=>f(e))};
+c.__r();c.componentDidMount&&c.componentDidMount()}
+const I={firm:'M3 21V9l6 4V9l6 4V5h6v16H3z',home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',laser:'M12 2v10M8 12h8M12 16v2M6 18l2-2M18 18l-2-2M4 22h16',bend:'M4 4v10a4 4 0 004 4h12',weld:'M4 20l8-8M12 12l4-8 4 4-8 4zM5 8l2 2M9 4v3',hall:'M3 21V9l9-6 9 6v12M3 9h18M7 9l5 6 5-6',fence:'M5 21V5l2-2 2 2v16M15 21V5l2-2 2 2v16M2 9h20M2 16h20',stair:'M3 21h5v-5h5v-5h5V6h3',rail:'M3 8h18M5 8v12M10 8v12M14 8v12M19 8v12',yes:'M5 13l4 4L19 7',no:'M6 6l12 12M18 6L6 18'};
+const Q={type:{q:['Ko naručuje?','Who is ordering?'],o:[['firm','Firma ili gazdinstvo','Company or farm','Delovi, konstrukcije, hale, serije','Parts, structures, halls, series'],['home','Privatna kuća','Private home','Ograde, kapije, stepenice, gelenderi','Fences, gates, stairs, railings']]},
+firm:[{q:['Šta vam treba?','What do you need?'],o:[['laser','Lasersko sečenje','Laser cutting','Do 40 mm','Up to 40 mm'],['bend','Savijanje lima','Bending','Do 6 m','Up to 6 m'],['weld','Zavarivanje','Welding','Komad ili serija','One-off or series'],['hall','Konstrukcija ili hala','Structure or hall','Nadstrešnica, skladište','Canopy, warehouse']]},{q:['Imate li crtež?','Do you have a drawing?'],o:[['yes','Imam crtež','I have a drawing','DXF, DWG ili PDF','DXF, DWG or PDF'],['no','Treba projektovanje','I need design','Krećemo od skice i mera','We start from a sketch']]}],
+home:[{q:['Šta vam treba?','What do you need?'],o:[['fence','Ograda ili kapija','Fence or gate','Dvorište i terasa','Yard and terrace'],['stair','Stepenice','Staircase','Unutra ili napolju','Indoor or outdoor'],['rail','Gelender','Railing','Stepenište i balkon','Stairs and balcony'],['laser','Dekorativni panel','Decorative panel','Šara po izboru','Pattern of your choice']]},{q:['Treba li montaža?','Need installation?'],o:[['yes','Sa montažom','With installation','Postavljamo na licu mesta','We fit it on site'],['no','Samo izrada','Fabrication only','Preuzimate u pogonu','Pick up at the workshop']]}]};
+class Component extends DCLogic {
+  state={lang:'sr',open:false,scrolled:false,ans:[],phase:'',p:1,dS:0,dI:0,dH:0,f1:false,f2:false,tab:'i',sel:'',j:0,play:true,seen:false,vid:true};
+  componentDidMount(){
+    this.sc=(e)=>{const y=(e.target&&e.target.scrollTop)||window.scrollY||0;if(e.target===document||e.target===window||e.target===document.documentElement){const s=y>40;if(s!==this.state.scrolled)this.setState({scrolled:s,hero:y>window.innerHeight*0.6});else this.setState({hero:y>window.innerHeight*0.6});}};
+    window.addEventListener('scroll',this.sc,true);
+    this.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.press=(e)=>{const b=e.target.closest&&e.target.closest('.btn,.opt,.stp');if(!b||this.reduce||!b.animate)return;
+      const q=b.getBoundingClientRect(),d=Math.hypot(q.width,q.height)*2,s=document.createElement('span');s.className='rip';
+      s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-q.left-d/2}px;top:${e.clientY-q.top-d/2}px`;b.appendChild(s);
+      s.animate([{transform:'scale(.05)',opacity:.45},{transform:'scale(1)',opacity:0}],{duration:800,easing:'cubic-bezier(0.23,1,0.32,1)'}).onfinish=()=>s.remove();};
+    document.addEventListener('pointerdown',this.press);
+  }
+  componentWillUnmount(){window.removeEventListener('scroll',this.sc,true);clearTimeout(this.tm);this.stop();document.removeEventListener('pointerdown',this.press);[this.io,this.pio,this.rio].forEach(o=>o&&o.disconnect());}
+  count(el){
+    if(!el||this.io||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    this.io=new IntersectionObserver((es)=>{if(!es[0].isIntersecting)return;this.io.disconnect();let i=0;const step=()=>{i++;this.setState({p:i/24});if(i<24)this.tm=setTimeout(step,35);};step();},{threshold:.6});
+    this.io.observe(el);
+  }
+  // ulaz sekcija: sadrzaj je vidljiv i bez skripte, sakriva se samo ono ispod ekrana
+  root(el){
+    if(!el||this.rio||this.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches)return;this.el=el;
+    this.rio=new IntersectionObserver((es)=>es.forEach(x=>{if(x.isIntersecting){x.target.dataset.rv='in';this.rio.unobserve(x.target);}}),{rootMargin:'0px 0px -12% 0px'});
+    setTimeout(()=>el.querySelectorAll('.rv').forEach(n=>{if(n.getBoundingClientRect().top>window.innerHeight){n.dataset.rv='wait';this.rio.observe(n);}}),0);
+  }
+  // put komada: sam ide dalje dok je na ekranu, klik ga zaustavlja
+  watch(el){
+    if(!el||this.pio)return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){this.pio={disconnect(){}};setTimeout(()=>this.setState({play:false}),0);return;}
+    this.pio=new IntersectionObserver((es)=>{const v=es[0].isIntersecting;this.vis=v;this.setState({seen:v});v?this.run():this.stop();},{threshold:.4});this.pio.observe(el);
+  }
+  // video u herou: muted mora i kao svojstvo, inace pregledac ne pusta sam; uz smanjeno kretanje stoji poster
+  video(el){
+    if(!el||this.v===el)return;this.v=el;el.muted=true;
+    const off=()=>setTimeout(()=>this.setState({vid:false}),0);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){off();return;}
+    const r=el.play();if(r)r.catch(off);
+  }
+  // prelaz jezika (predlog C): menja se samo tekst, pozadina miruje
+  lang(){
+    if(this.sw)return;
+    const next=()=>this.setState({lang:this.state.lang==='sr'?'en':'sr'});
+    if(!this.el||!this.el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){next();return;}
+    const set=new Set();
+    this.el.querySelectorAll('*').forEach(n=>{
+      if(![...n.childNodes].some(c=>c.nodeType===3&&c.nodeValue.trim()))return;
+      while(n&&/^(inline|contents)$/.test(getComputedStyle(n).display))n=n.parentElement;
+      if(!n||n===this.el)return;const r=n.getBoundingClientRect();
+      if(r.width&&r.bottom>0&&r.top<window.innerHeight)set.add(n);
+    });
+    const els=[...set].filter(n=>{for(let p=n.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true;});
+    const up={opacity:0,translate:'0 -60%',clipPath:'inset(60% 0 0 0)'},down={opacity:0,translate:'0 60%',clipPath:'inset(0 0 60% 0)'},on={opacity:1,translate:'0 0',clipPath:'inset(0 0 0 0)'};
+    const wait=(i)=>Math.min(i*40,240);
+    this.sw=true;
+    const out=els.map((n,i)=>n.animate([on,up],{duration:180,delay:wait(i),easing:'ease-in',fill:'forwards'}));
+    this.lt=setTimeout(()=>{next();setTimeout(()=>{out.forEach(a=>a.cancel());
+      els.forEach((n,i)=>n.animate([down,on],{duration:420,delay:wait(i),easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'}));
+      this.sw=false;},0);},180+wait(els.length));
+  }
+  stop(){clearTimeout(this.pt);}
+  run(){this.stop();this.pt=setTimeout(()=>{if(!this.vis||!this.state.play)return;this.setState({j:(this.state.j+1)%5});this.run();},4500);}
+  // prelaz izmedju koraka forme: stari izlazi, novi ulazi
+  go(change,dir){
+    const el=this.stp;if(this.busy)return;
+    if(!el||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){change();return;}
+    this.busy=true;const E='cubic-bezier(0.23,1,0.32,1)';
+    const out=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-24*dir}px)`}],{duration:240,easing:E,fill:'forwards'});
+    this.ft=setTimeout(()=>{change();this.ft=setTimeout(()=>{out.cancel();
+      el.animate([{opacity:0,transform:`translateX(${24*dir}px)`},{opacity:1,transform:'none'}],{duration:420,easing:E});
+      el.querySelectorAll('.opt,form>*').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*70,easing:E,fill:'backwards'}));
+      this.busy=false;},30);},240);
+  }
+  renderVals(){
+    const s=this.state,L=s.lang==='sr'?0:1,set=(o)=>this.setState(o);
+    const home=s.ans[0]==='home',list=s.ans.length?[Q.type,...Q[home?'home':'firm']]:[Q.type];
+    const n=s.ans.length,asking=n<3,cur=list[Math.min(n,list.length-1)];
+    const label=(q,id)=>q.o.find(o=>o[0]===id)[L+1];
+    const dots=(k,len)=>Array.from({length:len},(_,i)=>({c:i===s[k]?'on':''}));
+    const onS=(k)=>(e)=>{const el=e.currentTarget,w=el.firstElementChild.offsetWidth+12,i=Math.round(el.scrollLeft/w);if(i!==s[k])set({[k]:i});};
+    return {
+      rwCls:s.rwStop?'stop':'',rwToggle:()=>set({rwStop:!s.rwStop}),rwIcon:s.rwStop?'▶':'❚❚',rwLabel:s.rwStop?(L?'Play':'Pokreni'):(L?'Pause':'Pauziraj'),
+      sr:L===0,en:L===1,swap:()=>this.lang(),
+      open:s.open,toggle:()=>set({open:!s.open}),close:()=>set({open:false}),
+      navCls:(s.scrolled?'solid ':'')+(s.hero?'past ':'')+(s.open?'menu':''),barCls:s.hero?'show':'',
+      rootRef:(el)=>this.root(el),putRef:(el)=>this.watch(el),vidRef:(el)=>this.video(el),vIcon:s.vid?'❚❚':'▶',vLabel:s.vid?(L?'Pause video':'Pauziraj video'):(L?'Play video':'Pusti video'),
+      vToggle:()=>{const on=!s.vid;if(this.v){on?this.v.play():this.v.pause();}set({vid:on});},stepRef:(el)=>{if(el)this.stp=el;},
+      ...Object.fromEntries([0,1,2,3,4].map(i=>['j'+i,{c:i===s.j?(s.play&&s.seen?'on run':'on'):'',p:i===s.j?'true':'false',go:()=>{this.stop();set({j:i,play:false});}}])),
+      pp:()=>{this.stop();const play=!s.play;set({play});if(play)this.run();},ppIcon:s.play?'❚❚':'▶',ppLabel:s.play?(L?'Pause':'Pauziraj'):(L?'Play':'Pokreni'),
+      factsRef:(el)=>this.count(el),n1:Math.round(40*s.p),n2:Math.round(6*s.p),n3:Math.round(4000*s.p),
+      asking,over:!!s.phase,mk:s.phase==='sent'?'mk-ok':'mk-wait',ovRef:(el)=>{if(el)this.ov=el;},q:cur.q[L],segs:[0,1,2,3].map(i=>({c:i<n||s.phase==='sent'?'on':i===n?'now':''})),
+      ticket:[['Naručilac','Customer'],['Posao','Job'],['Detalj','Detail'],['Kontakt','Contact']].map((k,i)=>{const has=i<3?i<n:s.phase==='sent';return {k:k[L],v:has?(i<3?label(list[i],s.ans[i]):'✓'):'',c:has?'on':''};}),
+      opts:cur.o.map(o=>({label:o[L+1],hint:o[L+3],d:I[o[0]],c:s.sel===o[0]?'sel':'',pick:()=>{if(this.busy||this.state.sel)return;set({sel:o[0]});this.st=setTimeout(()=>this.go(()=>set({ans:[...this.state.ans,o[0]],sel:''}),1),380);}})),
+      summary:n===3,
+      sending:s.phase==='sending',sent:s.phase==='sent',
+      send:(e)=>{if(s.phase||!e.currentTarget.closest('form').reportValidity())return;set({phase:'sending'});
+        setTimeout(()=>this.ov&&this.ov.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}),60);
+        this.sd=setTimeout(()=>set({phase:'sent'}),1800);},
+      canBack:n>0,prev:()=>{clearTimeout(this.st);clearTimeout(this.sd);this.go(()=>set(s.phase?{phase:'',sel:''}:{ans:s.ans.slice(0,-1),sel:''}),-1);},reset:()=>{clearTimeout(this.st);clearTimeout(this.sd);const o=this.ov&&this.ov.parentNode;if(s.phase&&o&&o.animate){o.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease',fill:'forwards'});this.ft=setTimeout(()=>set({ans:[],phase:'',sel:''}),400);return;}this.go(()=>set({ans:[],phase:'',sel:''}),-1);},
+      dotsS:dots('dS',5),onS:onS('dS'),dotsI:dots('dI',5),onI:onS('dI'),dotsH:dots('dH',5),onH:onS('dH'),
+      f1:()=>set({f1:!s.f1}),f2:()=>set({f2:!s.f2}),f1c:s.f1?'on':'',f2c:s.f2?'on':'',
+      tabI:s.tab==='i',tabH:s.tab==='h',pickI:()=>set({tab:'i'}),pickH:()=>set({tab:'h'}),ci:s.tab==='i'?'on':'',ch:s.tab==='h'?'on':''
+    };
+  }
+}
+;mount(Component)</script></body></html>
